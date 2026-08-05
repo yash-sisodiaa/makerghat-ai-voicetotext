@@ -14,7 +14,7 @@ function App() {
 
   const fetchHistory = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/audio/sessions');
+      const res = await axios.get('https://makerghat-ai-voicetotext.onrender.com/api/audio/sessions');
       setHistory(res.data);
     } catch (err) {
       console.error("Error fetching history", err);
@@ -34,7 +34,7 @@ function App() {
     formData.append('audio', file);
 
     try {
-      const res = await axios.post('http://localhost:5000/api/audio/upload', formData, {
+      const res = await axios.post('https://makerghat-ai-voicetotext.onrender.com/api/audio/upload', formData, {
         headers: { 'Content-Type': 'multipart/form-data' }
       });
       setAnalysis(res.data);
